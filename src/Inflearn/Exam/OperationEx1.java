@@ -1,4 +1,4 @@
-package a.Exam;
+package Inflearn.Exam;
 
 public class OperationEx1 {
     public static void main(String[] args) {

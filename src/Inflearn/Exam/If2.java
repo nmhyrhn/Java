@@ -1,4 +1,4 @@
-package Exam;
+package Inflearn.Exam;
 
 public class If2 {
     public static void main(String[] args) {

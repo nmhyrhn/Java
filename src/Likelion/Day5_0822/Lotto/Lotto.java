@@ -1,6 +1,4 @@
-package Likelion.Day5_0822.LottoExam;
-
-import java.util.Random;
+package Likelion.Day5_0822.Lotto;
 
 public class Lotto {
     int num;

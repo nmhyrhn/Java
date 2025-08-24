@@ -1,4 +1,4 @@
-package a.Exam;
+package Inflearn.Exam;
 
 public class Switch2 {
 
