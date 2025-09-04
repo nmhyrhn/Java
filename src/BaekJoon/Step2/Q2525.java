@@ -16,7 +16,6 @@ public class Q2525 {
         h = (total/60) % 24;
         m = total % 60;
 
-
         System.out.println(h + " " + m);
     }
 }
