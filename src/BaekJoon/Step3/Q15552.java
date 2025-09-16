@@ -10,7 +10,7 @@ public class Q15552 {
         public static void main(String[] args) throws IOException {
             // buffer를 사용하기 위해선 예외처리를 해야함 IOException 입출력예외로 던져버림?
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-            //Scanner와 동일하게 콘솔로 값을 받음? = BufferedReader 단 애가 더 빠름
+            //Scanner와 동일하게 콘솔로 값을 받음?   = BufferedReader 단 애가 더 빠름
             //BufferedReader > 변환된 문자 스트림을 버퍼링(저장공간)해서 더 빠르게 읽을 수 있게 함
             //InputStreamReader > 바이트스트림을 문자스트림으로 변환 ??????
             StringBuilder sb = new StringBuilder();

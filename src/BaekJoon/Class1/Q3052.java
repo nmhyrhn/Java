@@ -7,7 +7,7 @@ public class Q3052 {
         Scanner sc = new Scanner(System.in);
 
         HashSet<Integer> set = new HashSet<>();
-        //HashSet을 사용함<정수로만 받는걸로 지정> = HashSet<>() 객제 생성
+        //HashSet을 사용함<정수로만 받는걸로 지정> = HashSet<>() 객체 생성
         //HashSet을 사용하는 이유는 중복 제거임
         for (int i = 0; i < 10; i++) {
             int num = sc.nextInt();
