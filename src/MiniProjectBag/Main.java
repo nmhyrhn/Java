@@ -7,7 +7,7 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-
+        System.out.println("=====가방 구매 시스템=====");
         Bag myBag = new Bag();
 
         //가방 선택문구 출력
