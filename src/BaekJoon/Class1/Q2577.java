@@ -14,6 +14,7 @@ public class Q2577 {
         int[] count = new int[10];
 
         // 결과를 문자열로 변환
+        //다양한 타입의 값을 문자열로 바꿔주는 정적 메소드
         String str = String.valueOf(sum);
 
         // 각 문자(숫자)를 순회하며 개수 세기
