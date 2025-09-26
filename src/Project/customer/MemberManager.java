@@ -20,6 +20,7 @@ class MemberManager {
             //예외처리
         try {
             // 이메일 유효성 검사
+            //contains() 대상 문자열에 특정 문자열이 포함되어 있는지 확인
             if (!Email.contains("@")) {
                 throw new InvalidEmailException("잘못된 이메일 형식입니다: " + Email);
             }
