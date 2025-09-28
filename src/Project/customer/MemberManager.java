@@ -63,15 +63,15 @@ class MemberManager {
                 System.out.println(member);
             }
             System.out.println();
+        }       //예외처리 메소드
+    //내가 정의한 예외 클래스는 기본 Exception에 상속받아 사용한다
+    public class InvalidEmailException extends Exception {
+        public InvalidEmailException(String message) {
+            //여기서 말하는 message는 뭔지 모르겠지만 Exception에서 상속받아 출력된다
+            super(message);
         }
+    }
 
-        //예외처리 메소드
-        //내가 정의한 예외 클래스는 기본 Exception에 상속받아 사용한다
-        public class InvalidEmailException extends Exception {
-            public InvalidEmailException(String message) {
-                //여기서 말하는 message는 뭔지 모르겠지만 Exception에서 상속받아 출력된다
-                super(message);
-            }
-        }
+
 
 }
