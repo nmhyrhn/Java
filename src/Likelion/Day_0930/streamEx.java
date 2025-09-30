@@ -55,8 +55,71 @@ public class streamEx {
         System.out.println(evenNumbers); //2,4,6,8,10
 
         //복합 조건 필터링
+        List<Integer> filtered = numbers.stream()
+                .filter(n -> n > 3)
+                .filter(n -> n < 8)
+                .collect(Collectors.toList());
 
+        System.out.println("3 < n < : " + filtered); //4,5,6,7
 
+        //flatMap (중첩된 리스트를 평탄화)
+            List<List<String>> nestedList = Arrays.asList(
+                    Arrays.asList("Apple","Banana"),
+                    Arrays.asList("Apple","Banana"),
+                    Arrays.asList("Elderberry","Fig")
+            );
+
+            List<String> flatList = nestedList.stream()
+                    .flatMap(Collection::stream)
+                    .collect(Collectors.toList());
+
+            System.out.println(flatList);
+            //// [Apple, Banana, Cherry, Date, Elderberry, Fig]
+
+        List<String> fruits = Arrays.asList("Banana", "Apple", "Cherry", "Date");
+
+        // 자연 순서 정렬 (오름차순)
+        List<String> sortedAsc = fruits.stream()
+                .sorted()
+                .collect(Collectors.toList());
+
+        System.out.println("오름차순: " + sortedAsc);
+        // [Apple, Banana, Cherry, Date]
+
+        // 역순 정렬 (내림차순)
+        List<String> sortedDesc = fruits.stream()
+                .sorted(Comparator.reverseOrder())
+                .collect(Collectors.toList());
+
+        System.out.println("내림차순: " + sortedDesc);
+        // [Date, Cherry, Banana, Apple]
+
+        // 길이 기준 정렬
+        List<String> sortedByLength = fruits.stream()
+                .sorted(Comparator.comparingInt(String::length))
+                //문자열 길이를 기준으로 비교하여 정렬
+                .collect(Collectors.toList());
+
+        System.out.println("길이순: " + sortedByLength);
+        // [Date, Apple, Banana, Cherry]
+
+        List<Integer> numbers2 = Arrays.asList(1, 2, 3, 4, 5);
+
+        // forEach - 최종 연산
+        System.out.println("=== forEach 예시 ===");
+        numbers.stream()
+                // orEach = 요소 하나씩 꺼내서 지정한 동작 실행
+                .forEach(n -> System.out.println("Number: " + n));
+
+        // peek - 중간 연산 (디버깅용)
+        System.out.println("\n=== peek 예시 ===");
+        List<Integer> doubled = numbers.stream()
+                .peek(n -> System.out.println("원본: " + n))
+                .map(n -> n * 2)
+                .peek(n -> System.out.println("두 배: " + n))
+                .collect(Collectors.toList());
+
+        System.out.println("최종 결과: " + doubled);
 
     }
 
