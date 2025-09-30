@@ -46,6 +46,18 @@ public class streamEx {
                 .filter(n -> (n != 0) && (n % 2 == 0))
                 .forEach(System.out::print);
 
+        //filter
+        List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 10);
+        //짝수만 필터링
+        List<Integer> evenNumbers = numbers.stream()
+                .filter(n -> n % 2 == 0)
+                .collect(Collectors.toList());
+        System.out.println(evenNumbers); //2,4,6,8,10
+
+        //복합 조건 필터링
+
+
+
     }
 
 }
