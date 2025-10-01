@@ -5,9 +5,9 @@ import java.net.*;
 import java.util.*;
 import java.util.concurrent.*;
 
-//각 클라이언트를 ClientHandler 스레드로 처리
-//입장/퇴장/채팅 메시지를 브로드캐스트
-//bye 입력 시 해당 클라이언트 연결 종료
+// 각 클라이언트를 ClientHandler 스레드로 처리
+// 입장/퇴장/채팅 메시지를 브로드캐스트
+// bye 입력 시 해당 클라이언트 연결 종료
 
 // 채팅 서버 클래스
 public class ChatServer {
@@ -22,9 +22,13 @@ public class ChatServer {
         try (ServerSocket serverSocket = new ServerSocket(PORT)) {
             // 1️⃣ 클라이언트 연결 대기 루프
             while (true) {
-                Socket clientSocket = serverSocket.accept(); // 클라이언트 연결 수락
-                ClientHandler clientHandler = new ClientHandler(clientSocket); // 클라이언트 처리 객체 생성
+                Socket socket = serverSocket.accept(); // 클라이언트 연결 수락
+                ClientHandler clientHandler = new ClientHandler(socket); // 클라이언트 처리 객체 생성
                 clients.add(clientHandler); // 클라이언트 집합에 추가
+
+                // ⭐ 현재 접속자 수 출력
+                System.out.println("현재 접속자 수: " + clients.size());
+
                 new Thread(clientHandler).start(); // 별도 스레드에서 클라이언트 처리 시작
             }
         } catch (IOException e) {
@@ -78,6 +82,10 @@ public class ChatServer {
                     broadcast(nickname + "님이 채팅방을 나갔습니다.", this);
                 }
                 clients.remove(this); // 클라이언트 집합에서 제거
+
+                // ⭐ 퇴장 후 현재 접속자 수 출력
+                System.out.println("현재 접속자 수: " + clients.size());
+
                 try {
                     socket.close(); // 소켓 닫기
                 } catch (IOException e) {

@@ -9,8 +9,8 @@ import java.util.Scanner;
 
 // 채팅 클라이언트 클래스
 public class ChatClient {
-    private static final String SERVER_HOST = "15.164.228.241"; // 서버 주소
-    private static final int SERVER_PORT = 8020;          // 서버 포트
+    private static final String SERVER_HOST = "localhost"; // 서버 주소
+    private static final int SERVER_PORT = 12345;          // 서버 포트
 
     public static void main(String[] args) {
         // try-with-resources: 자동으로 리소스(close) 처리
